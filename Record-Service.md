@@ -55,9 +55,12 @@ ________________________________________________________________________________
                                             /      (record-20)
 user1 -------------------> backend ------------------------------> user2 (next)
          (turn inputs)                      \      (record-20)
-                                              -------------------> user3
-                                               \   (record-20)
-                                                 ----------------> user4
+              |                               -------------------> user3
+              |                                \   (record-20)
+              |                                  ----------------> user4
+              |       ________ 
+              |      | period | 
+               ----> | ______ | 
 ```
 
 3. **Plan:** Like turn, only one record is created. This record has a `location` and a `due time` for the upcoming event assigned to a group of people. Client app will manage notifications and scheduling.
@@ -71,9 +74,13 @@ ________________________________________________________________________________
                                             /      (record-30)
 user1 -------------------> backend ------------------------------> user2
          (plan inputs)                      \      (record-30)
-                                              -------------------> user3
-                                               \   (record-30)
-                                                 ----------------> user4
+              |                               -------------------> user3
+              |                                \   (record-30)
+              |                                  ----------------> user4
+              |       ____________  
+              |      | location   | 
+               ----> | due date   | 
+                     |____________| 
 ```
 
 ## RecentRecords
