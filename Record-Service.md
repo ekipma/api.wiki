@@ -1,4 +1,3 @@
-# Record Service  
 
 There are 3 types of records: `Pay`, `Turn`, and `Plan`.  
 
@@ -6,7 +5,7 @@ A record basically has `title`, `description`, `author`, `assignee`, `list of as
 
 In `private` records, the list of assignees is not visible to all people.
 
-### CreateRecords
+## CreateRecords
 
 There can be various record inputs:
 
@@ -19,14 +18,14 @@ There is 2 types of payment records: `Normal Pay` and `Repay`.
 
 1. **Plan:** Like turn, only one record is created. This record has a `location` and a `due time` for the upcoming event assigned to a group of people. Client app will manage notifications and scheduling.
 
-### RecentRecords
+## RecentRecords
 
 This method is used to fetch recently `updated/deleted` records after the `last time` fetched. It simply accepts "most recent record update time" from client, and returns a stream of recently updated/deleted records after that time.
 
-### AcceptRepay
+## AcceptRepay
 
 When a `repay record` is received, the user can review and accept the repay by this method. After this method is called, all the related `to repay` records of the `repay record` will have their `repaid by` field updated to the *id of the repay record*. Additionally, the `repay record` on its own will be `repaid by` its own id, so that the numbers are canceled in total.  
 
-### SubmitTurn
+## SubmitTurn
 
 After submitting a turn, the next person on the `assignees` list would be the `assignee` of the turn activity record. Also the `iteration` field would increase by **+1**.  
