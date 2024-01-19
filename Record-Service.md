@@ -15,40 +15,55 @@ There is 2 types of payment records: `Normal Pay` and `Repay`.
     > In case of debt repay: it only accepts **one** assignee, this record should include all the previous record ids which has not yet been repaid by anyone. The `total` is calculated by client and can be reviewed by the user to verify and accept it if correct. (no calculations is done by the back-end, the sum is calculated by sender and receiver separately, so both can verify correctness of the calculations, in further versions we will have custom total repaid in case of agreement between 2 user).
 
 ```
-                                                  (record1)
-                                              --------------> user1
-                                            /     (record2)
-user1 -------------------> backend -------------------------> user2
-         (pay inputs)                       \     (record3)
-                                              --------------> user3
-                                               \  (record4)
-                                                 -----------> user4
+author  ||                                     ||   records   ||   assignees (author can be included)
+____________________________________________________________________________________________________________
+
+                                                   (record-10)
+                                              ------------------> user1 (optioanl)
+                                            /      (record-11)
+user1 -------------------> backend -----------------------------> user2
+         (pay inputs)                       \      (record-12)
+                                              ------------------> user3
+                                               \   (record-13)
+                                                 ---------------> user4
+
+                                                   (record-14)
+user2 -------------------> backend -----------------------------> user1
+        (repay inputs)
+
+
 ```
 
 2. **Turn:** For turn-based activities, only one record is made for all assignees, the author of the record is the first person who the turn is assigned to. Client app will remind related user to do his task based on `time period` interval.
 
 ```
-                                                  (record1)
-                                              --------------> user1 (assignee)
-                                            /     (record1)
-user1 -------------------> backend -------------------------> user2 (next)
-         (turn inputs)                      \     (record1)
-                                              --------------> user3
-                                               \  (record1)
-                                                 -----------> user4
+author  ||                                     ||   records   ||   assignees (author must be included)
+____________________________________________________________________________________________________________
+
+                                                   (record-20)
+                                              ------------------> user1 (assignee)
+                                            /      (record-20)
+user1 -------------------> backend -----------------------------> user2 (next)
+         (turn inputs)                      \      (record-20)
+                                              ------------------> user3
+                                               \   (record-20)
+                                                 ---------------> user4
 ```
 
 3. **Plan:** Like turn, only one record is created. This record has a `location` and a `due time` for the upcoming event assigned to a group of people. Client app will manage notifications and scheduling.
 
 ```
-                                                  (record1)
-                                              --------------> user1
-                                             /    (record1)
-user1 -------------------> backend -------------------------> user2
-         (plan inputs)                       \    (record1)
-                                              --------------> user3
-                                               \  (record1)
-                                                 -----------> user4
+author  ||                                     ||   records   ||   assignees (author must be included)
+____________________________________________________________________________________________________________
+
+                                                   (record-30)
+                                              ------------------> user1
+                                            /      (record-30)
+user1 -------------------> backend -----------------------------> user2
+         (turn inputs)                      \      (record-30)
+                                              ------------------> user3
+                                               \   (record-30)
+                                                 ---------------> user4
 ```
 
 ## RecentRecords
