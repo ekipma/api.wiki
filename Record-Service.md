@@ -15,26 +15,26 @@ There is 2 types of payment records: `Normal Pay` and `Repay`.
     > In case of debt repay: it only accepts **one** assignee, this record should include all the previous record ids which has not yet been repaid by anyone. The `total` is calculated by client and can be reviewed by the user to verify and accept it if correct. (no calculations is done by the back-end, the sum is calculated by sender and receiver separately, so both can verify correctness of the calculations, in further versions we will have custom total repaid in case of agreement between 2 user).
 
 ```
-                                                 (record1)
+                                                  (record1)
                                               --------------> user1
-                                            /    (record2)
+                                            /     (record2)
 user1 -------------------> backend -------------------------> user2
-         (pay inputs)                       \    (record3)
+         (pay inputs)                       \     (record3)
                                               --------------> user3
-                                               \ (record4)
+                                               \  (record4)
                                                  -----------> user4
 ```
 
 2. **Turn:** For turn-based activities, only one record is made for all assignees, the author of the record is the first person who the turn is assigned to. Client app will remind related user to do his task based on `time period` interval.
 
 ```
-                                                 (record1)
+                                                  (record1)
                                               --------------> user1 (assignee)
-                                            /    (record1)
+                                            /     (record1)
 user1 -------------------> backend -------------------------> user2 (next)
-         (turn inputs)                      \    (record1)
+         (turn inputs)                      \     (record1)
                                               --------------> user3
-                                               \ (record1)
+                                               \  (record1)
                                                  -----------> user4
 ```
 
