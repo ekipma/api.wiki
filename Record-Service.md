@@ -59,8 +59,8 @@ user1 -------------------> backend ------------------------------> user2 (next)
               |                                \   (record-20)
               |                                  ----------------> user4
               |       ________ 
-              |      | period | 
-               ----> | ______ | 
+              |      | period  | 
+               ----> |_________| 
 ```
 
 3. **Plan:** Like turn, only one record is created. This record has a `location` and a `due time` for the upcoming event assigned to a group of people. Client app will manage notifications and scheduling.
