@@ -1,5 +1,3 @@
-#Methods
-
 ### CreateRecords
 
 There are 3 types of records: [[Pay|Pay Record]], [[Turn|Turn Record]], and [[Plan|Plan Record]].  
