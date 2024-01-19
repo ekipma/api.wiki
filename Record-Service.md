@@ -10,14 +10,14 @@ In `private` records, the list of assignees is not visible to all people.
 
 There can be various record inputs:
 
-1. Payment: It will divide the `total` paid to the number of assignees and creates record for each `user<->friend` with the `amount` calculated. This helps to improve privacy and easier management.  
+1. **Payment:** It will divide the `total` paid to the number of assignees and creates record for each `user<->friend` with the `amount` calculated. This helps to improve privacy and easier management.  
 There is 2 types of payment records: `Normal Pay` and `Repay`.  
 
     > In case of debt repay: it only accepts **one** assignee, this record should include all the previous record ids which has not yet been repaid by anyone. The `total` is calculated by client and can be reviewed by the user to verify and accept it if correct. (no calculations is done by the back-end, the sum is calculated by sender and receiver separately, so both can verify correctness of the calculations, in further versions we will have custom total repaid in case of agreement between 2 user).
 
-1. Turn: For turn-based activities, only one record is made for all assignees, the author of the record is the first person who the turn is assigned to. Client app will remind related user to do his task based on `time period` interval.
+1. **Turn:** For turn-based activities, only one record is made for all assignees, the author of the record is the first person who the turn is assigned to. Client app will remind related user to do his task based on `time period` interval.
 
-1. Plan: Like turn, only one record is created. This record has a `location` and a `due time` for the upcoming event assigned to a group of people. Client app will manage notifications and scheduling.
+1. **Plan:** Like turn, only one record is created. This record has a `location` and a `due time` for the upcoming event assigned to a group of people. Client app will manage notifications and scheduling.
 
 ### RecentRecords
 
