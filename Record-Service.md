@@ -1,5 +1,5 @@
 
-There are 3 types of records: `Pay`, `Turn`, and `Plan`.  
+There are 3 types of records: **Pay**, **Turn**, and **Plan**.  
 
 A record basically has `title`, `description`, `author`, `assignee`, `list of assignees` and the `group` which the record may belong to or not.  
 
